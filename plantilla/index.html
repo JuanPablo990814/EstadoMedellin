@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google-site-verification" content="AgxR0Tdm8u77_six1tDG0yhWBxB3_xH19PUjfqdbVN0">
+<!--SEO:HEAD-->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2b24'/><path d='M3 22 L10 11 L16 18 L22 9 L29 22 Z' fill='%233f8a6c'/><path d='M3 25 H29' stroke='%2374f846' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body<!--SEO:BODYATTR-->>
+  <section class="hero" id="hero">
+    <header class="inner brandbar">
+      <a class="brand" href="/" aria-label="Estado Medellín, inicio">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M2 30 L12 13 L20 22 L28 9 L38 30 Z" fill="#3f8a6c"/>
+          <path d="M2 30 L12 13 L16 18 L9 30 Z" fill="#2c6b55"/>
+          <path d="M4 34 H36" stroke="#74f846" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">Estado Medellín</span>
+        <span class="brand__en">Valle de Aburrá</span>
+      </a>
+      <div class="controls">
+        <button id="ubicar" class="btn btn--text" type="button" aria-describedby="ubicMsg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="ubicarTxt">Usar mi ubicación</span>
+        </button>
+        <div class="ubic-chip" id="ubicChip" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="#74f846"/><circle cx="12" cy="10" r="2.6" fill="#0b2b24"/></svg>
+          <span id="ubicChipTxt">Tu ubicación</span>
+          <button id="ubicQuitar" type="button" class="x" aria-label="Dejar de usar mi ubicación y volver a elegir zona">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <label class="sr" for="zona">Tu zona</label>
+        <select id="zona"></select>
+        <button id="refrescar" class="btn" type="button" title="Actualizar ahora" aria-label="Actualizar">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <p class="inner ubic-msg" id="ubicMsg" role="status" aria-live="polite"></p>
+
+    <div class="inner trip">
+      <div class="trip__field">
+        <label class="trip__label" for="destino">¿Hacia dónde vas? <span>(opcional)</span></label>
+        <div class="combo">
+          <svg class="combo__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>
+          <input id="destino" type="text" autocomplete="off" spellcheck="false" placeholder="Barrio, lugar o municipio"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destLista" aria-describedby="destAyuda">
+          <button id="destQuitar" type="button" class="x" aria-label="Quitar destino" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+          <ul id="destLista" class="combo__list" role="listbox" aria-label="Sugerencias de destino" hidden></ul>
+        </div>
+        <p class="sr" id="destAyuda">Escribe al menos 3 letras y usa las flechas para elegir una sugerencia.</p>
+        <p class="sr" id="destAnuncio" role="status" aria-live="polite"></p>
+      </div>
+      <div class="zchips" id="zchips" role="group" aria-label="Destinos rápidos por zona"></div>
+    </div>
+
+    <div class="inner verdict" aria-live="polite">
+      <div class="verdict__text">
+        <p class="where" id="heroZona">Consultando SIATA, Metro y vías…</p>
+        <p class="nivel" id="nivel" role="heading" aria-level="2">Cargando el valle</p>
+        <p class="lead" id="frase">Un momento.</p>
+      </div>
+      <div class="verdict__score">
+        <div class="score" id="scoreBox"><strong id="score">–</strong><span>/100</span></div>
+        <div class="meters" id="meters"></div>
+      </div>
+      <div class="mstrip" id="mstrip" aria-live="polite"></div>
+    </div>
+
+    <div class="inner"><section class="dest" id="destResumen" hidden aria-label="Resumen del destino"></section></div>
+
+    <figure class="valley" id="valley" aria-label="Perfil del Valle de Aburrá de norte a sur con la lluvia actual y la Línea A del Metro"></figure>
+    <p class="inner valley__note" id="valleyNote"></p>
+  </section>
+
+  <main class="inner main">
+    <section class="panel recs-panel">
+      <h2>Precauciones para salir</h2>
+      <ul class="recs" id="recs"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ul>
+      <div class="recs-dest" id="recsDest" hidden>
+        <h3 class="recs-dest__title">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>
+          <span id="recsDestTitulo">En tu destino</span>
+        </h3>
+        <ul class="recs" id="recsDestLista"></ul>
+      </div>
+      <p class="stamp" id="actualizado"></p>
+    </section>
+
+    <div class="grid">
+      <section class="panel" id="cardClima">
+        <header class="panel__head"><h2>Clima</h2><span class="badge" id="bClima">–</span></header>
+        <div id="clima" class="stack"><div class="skeleton tall"></div></div>
+      </section>
+      <section class="panel" id="cardTrafico">
+        <header class="panel__head"><h2>Vías y tráfico</h2><span class="badge" id="bTrafico">–</span></header>
+        <div id="trafico" class="stack"><div class="skeleton tall"></div></div>
+      </section>
+      <section class="panel" id="cardMetro">
+        <header class="panel__head"><h2>Metro</h2><span class="badge" id="bMetro">–</span></header>
+        <div id="metro" class="stack"><div class="skeleton tall"></div></div>
+      </section>
+    </div>
+  </main>
+
+<!--SEO:CONTENT-->
+  <footer class="inner foot">
+    <p><b>Estado Medellín</b> · Valle de Aburrá. Datos de
+      <a href="https://geoportal.siata.gov.co/" target="_blank" rel="noopener">SIATA</a> (pluviómetros, radar, GOES, quebradas, pronóstico),
+      <a href="https://www.metrodemedellin.gov.co/" target="_blank" rel="noopener">Metro de Medellín</a> y
+      <span id="fuenteTrafico">tráfico</span>.
+      El índice es orientativo; ante emergencias sigue a DAGRD y SIATA.</p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+name = "estado-del-valle"
+main = "worker/index.js"
+compatibility_date = "2025-11-01"
+account_id = "2f51a7f4f4669deba0e2cf74a30d6cb7"
+workers_dev = false  # solo el dominio propio (evita contenido duplicado en Google)
+
+# Subdominio propio (la zona itsmyapps.com está en esta cuenta). Cloudflare crea el DNS y el certificado.
+routes = [
+  { pattern = "estadomedellin.itsmyapps.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "none"
+
+[observability]
+enabled = true
+
+# Secreto opcional (tráfico real):  npx wrangler secret put TOMTOM_API_KEY
