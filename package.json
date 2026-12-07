@@ -1,0 +1,17 @@
+{
+  "name": "estado-medellin",
+  "version": "1.0.0",
+  "description": "Qué tan difícil es salir por Medellín: clima (SIATA), vías y Metro",
+  "main": "worker/index.js",
+  "scripts": {
+    "build": "node scripts/build-seo.mjs",
+    "start": "npm run build && wrangler dev --port 3000",
+    "dev": "npm run build && wrangler dev --port 3000",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "^4.51.0"
+  }
+}

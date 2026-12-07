@@ -1,0 +1,3 @@
+# Opcional en desarrollo local (wrangler dev). En Cloudflare usa: npx wrangler secret put TOMTOM_API_KEY
+# Clave gratuita: https://developer.tomtom.com/
+TOMTOM_API_KEY=
